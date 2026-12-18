@@ -1,0 +1,195 @@
+{
+  "name": "eu-asylum-applications",
+  "title": "First-Time Asylum Applications in the EU, by Country and Citizenship, Monthly",
+  "description": "How many people apply for asylum for the first time in each EU country (and in Norway, Switzerland, Iceland and Liechtenstein) every month, and where applicants to the EU come from. Applications are falling fast: 375,000 in January to September 2026, a quarter fewer than a year earlier, and July 2026 had the fewest of any month since April 2021. Syrians, the largest group in 2015, now make about 1,500 applications a month. From Eurostat, updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "asylum",
+    "asylum applications",
+    "refugees",
+    "migration",
+    "EU",
+    "Eurostat",
+    "Syria",
+    "Afghanistan",
+    "Venezuela",
+    "Germany",
+    "Italy",
+    "Spain"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Eurostat data are reusable under CC BY 4.0 (Commission Decision 2011/833/EU); source: Eurostat (migr_asyappctzm).",
+      "path": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Asylum applicants by type, citizenship, age and sex - monthly data (migr_asyappctzm), first-time applicants",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/migr_asyappctzm/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "monthly-by-country": {
+          "key": [
+            "month",
+            "geo"
+          ],
+          "dateField": "month",
+          "minRows": 4000
+        },
+        "monthly-by-citizenship": {
+          "key": [
+            "month",
+            "citizenship_code"
+          ],
+          "minRows": 20000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly-by-country",
+      "path": "data/monthly-by-country.csv",
+      "title": "First-time asylum applicants from outside the EU, by receiving country, one row per country and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "geo"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month the application was lodged."
+          },
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat code of the receiving country (EU27_2020 = the EU as a whole; EL = Greece)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Receiving country."
+          },
+          {
+            "name": "first_time_applicants",
+            "type": "integer",
+            "description": "People from outside the EU applying for asylum for the first time in that country, rounded by Eurostat to the nearest 5."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly-by-citizenship",
+      "path": "data/monthly-by-citizenship.csv",
+      "title": "First-time asylum applicants to the EU as a whole, by citizenship, one row per citizenship and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "citizenship_code"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month the application was lodged."
+          },
+          {
+            "name": "citizenship_code",
+            "type": "string",
+            "description": "Eurostat citizenship code (two-letter country code; STLS = stateless, RNC = recognised non-citizens, UNK = unknown)."
+          },
+          {
+            "name": "citizenship",
+            "type": "string",
+            "description": "Citizenship of the applicants."
+          },
+          {
+            "name": "first_time_applicants",
+            "type": "integer",
+            "description": "First-time asylum applicants to the 27 EU countries combined, rounded by Eurostat to the nearest 5."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "eu-monthly",
+      "title": "First-time asylum applications in the EU fell to 34,000 in July 2026, the fewest since April 2021",
+      "description": "First-time asylum applicants to the 27 EU countries each month, January 2014 to the latest month with an EU total.",
+      "resources": [
+        "monthly-by-country"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.geo == 'EU27_2020'"
+          },
+          {
+            "calculate": "toNumber(datum.first_time_applicants)/1000",
+            "as": "k"
+          },
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "m"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "color": "#1e3a8a"
+        },
+        "encoding": {
+          "x": {
+            "field": "m",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "axis": {
+              "title": "First-time applicants per month (thousands)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "month",
+              "type": "nominal",
+              "title": "Month"
+            },
+            {
+              "field": "first_time_applicants",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Applicants"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
