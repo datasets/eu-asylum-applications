@@ -1,4 +1,4 @@
-Fewer people are seeking asylum in Europe. First-time applications to the EU fell to 375,000 in January to September 2026, a quarter fewer than in the same months of 2025, and July 2026, with 34,000, was the quietest month since April 2021. This dataset gives first-time asylum applicants each month in every EU country and in Norway, Switzerland, Iceland and Liechtenstein, and applicants to the EU as a whole by citizenship, from Eurostat.
+Fewer people are seeking asylum in Europe. First-time applications to the EU fell to 375,000 in January to September 2026, a quarter fewer than in the same months of 2025, and July 2026, with 34,000, was the quietest month since May 2021. This dataset gives first-time asylum applicants each month in every EU country and in Norway, Switzerland, Iceland, Liechtenstein, Montenegro (from 2018) and the UK (to 2020), and applicants to the EU as a whole by citizenship, from Eurostat.
 
 ## What stands out
 
@@ -12,7 +12,7 @@ Fewer people are seeking asylum in Europe. First-time applications to the EU fel
 - `data/monthly-by-country.csv`: first-time applicants from outside the EU in each country, every month (most countries from 2008, the EU total from 2014).
 - `data/monthly-by-citizenship.csv`: first-time applicants to the EU as a whole, by citizenship, every month since 2014 (about 200 citizenships, plus stateless and unknown).
 
-First-time applicants are people applying for asylum for the first time in that country; repeat applications are left out. Eurostat rounds figures to the nearest 5. Countries report with a delay, so the latest months are incomplete and the EU total comes later than some countries' figures. The EU total covers the 27 current members throughout.
+First-time applicants are people applying for asylum for the first time in that country; repeat applications are left out. Eurostat rounds figures to the nearest 5. Countries report with a delay, so the latest months are incomplete: at the time of writing the EU total runs to September 2026, and October and November have only some countries. Eurostat's flags (provisional, break in series) are not carried over. The EU total covers the 27 current members throughout; in the citizenship file it also includes the few EU citizens who apply in another member state.
 
 ## Source and licence
 
