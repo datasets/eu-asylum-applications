@@ -1,7 +1,7 @@
 {
   "name": "eu-asylum-applications",
   "title": "First-Time Asylum Applications in the EU, by Country and Citizenship, Monthly",
-  "description": "How many people apply for asylum for the first time in each EU country (and in Norway, Switzerland, Iceland, Liechtenstein and Montenegro) every month, and where applicants to the EU come from. Applications are falling fast: 375,000 in January to September 2026, a quarter fewer than a year earlier, and July 2026 had the fewest of any month since May 2021. Syrians, the largest group in 2015, now make about 1,500 applications a month. From Eurostat, updated monthly.",
+  "description": "First-time asylum applications in the EU are falling fast: 375,000 in January to September 2026, a quarter fewer than a year earlier, and July 2026 had the fewest of any month since May 2021; Syrians, the largest group in 2015, now make about 1,500 applications a month. How many people apply for asylum for the first time in each EU country (and in Norway, Switzerland, Iceland, Liechtenstein and Montenegro) every month, and where applicants to the EU come from, from Eurostat. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -156,7 +156,7 @@
         "mark": {
           "type": "line",
           "strokeWidth": 2,
-          "color": "#1e3a8a"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
