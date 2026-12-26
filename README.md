@@ -3,7 +3,7 @@ Fewer people are seeking asylum in Europe. First-time applications to the EU fel
 ## What stands out
 
 - **The 2015-16 peak was more than twice today's level.** 1.2 million people applied in 2015 and again in 2016, with 162,000 in October 2015 alone; 2023 came close to that, with 1.05 million.
-- **Syrians have almost stopped applying.** They made 58,000 first-time applications in October 2015, and 1,500 in September 2026.
+- **Far fewer Syrians are applying.** They made 58,000 first-time applications in October 2015, and 1,500 in September 2026.
 - **The main destinations have changed.** In the twelve months to September 2026 Italy (113,000), France (107,000) and Spain (93,000) received more applications than Germany (74,000), which took 722,000 in 2016.
 - **Venezuelans and Afghans were the largest groups** in the twelve months to September 2026, followed by Bangladeshis, Sudanese and Syrians.
 
