@@ -16,7 +16,7 @@ First-time applicants are people applying for asylum for the first time in that 
 
 ## Source and licence
 
-Eurostat, [Asylum applicants by type, citizenship, age and sex - monthly data](https://ec.europa.eu/eurostat/databrowser/view/migr_asyappctzm/default/table) (migr_asyappctzm), first-time applicants. Eurostat data may be reused under [CC BY 4.0](https://ec.europa.eu/eurostat/about-us/policies/copyright). Please credit Eurostat.
+Eurostat, [Asylum applicants by type, citizenship, age and sex - monthly data](https://ec.europa.eu/eurostat/databrowser/view/migr_asyappctzm/default/table) (migr_asyappctzm), first-time applicants. Eurostat data may be reused under [CC BY 4.0](https://ec.europa.eu/eurostat/help/copyright-notice). Please credit Eurostat.
 
 ## Upkeep
 
